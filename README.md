@@ -1,0 +1,21 @@
+# Amigo Secreto 🎁 — v1.0
+
+App web para organizar el amigo secreto familiar desde el teléfono.
+
+- El administrador carga participantes y sus wishlists (link, foto, precio, "lo que más quiere").
+- Reglas: "no se sortea con…" (parejas), asignaciones fijas y participantes gestionados por otra persona (su resultado le llega a quien compra por ellos).
+- **Sortear y enviar**: a cada uno le llega un correo con su amigo secreto y la wishlist. El panel nunca muestra los resultados.
+- Botones de WhatsApp para avisar "revisá tu correo" (sin revelar nada).
+
+Corre en **Google Apps Script** con un Gmail dedicado: los correos salen de esa cuenta y los datos quedan en su Drive.
+
+## Archivos
+| Archivo | Va en Apps Script como |
+|---|---|
+| `src/Code.gs` | `Código.gs` |
+| `src/Index.html` | `Index` (archivo HTML) |
+
+## Instalación
+Ver [docs/GUIA-INSTALACION.md](docs/GUIA-INSTALACION.md).
+
+<img src="docs/captura-participantes.png" width="280"> <img src="docs/captura-participante.png" width="280">
