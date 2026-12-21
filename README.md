@@ -1,6 +1,6 @@
 <img src="icons/icon-192.png" width="96" align="right">
 
-# Amigo Secreto 🎁 — v2.10
+# Amigo Secreto 🎁 — v2.11
 
 👉 **App:** https://pablomauch.github.io/amigo-secreto
 
@@ -13,6 +13,9 @@ App para organizar el amigo secreto familiar desde el teléfono. No hay que inst
 4. **Mandar invitación:** copia un mensaje con el link del sobre. El admin lo pega en el WhatsApp de esa persona y lo marca como **enviado**.
 5. Cada uno abre su link, toca el sobre y ve a quién le regala y su wishlist. 🎉
 
+## Varios grupos
+Arriba a la izquierda está **👥 Mis grupos**: ahí se crean y se cambian grupos (familia, trabajo, amigos…). Cada uno tiene sus propios participantes, wishlists y sorteo.
+
 ## Cambios después del sorteo
 - **Agregar o quitar a alguien, o cambiar reglas:** la app vuelve a sortear sola (avisa antes). Hay que mandar todas las invitaciones de nuevo; el mensaje avisa que reemplaza al anterior.
 - **Cambiar una wishlist, un nombre o los datos del evento:** no se re-sortea, pero todas las invitaciones ya mandadas quedan marcadas para **reenviar**.
@@ -21,7 +24,8 @@ App para organizar el amigo secreto familiar desde el teléfono. No hay que inst
 En **Ajustes**, deslizá hacia abajo desde arriba (o tocá "Buscar actualización"). Los datos no se pierden.
 
 ## Bueno saber
-- Los datos se guardan en el teléfono del admin. Para pasarlos a otro teléfono: Ajustes → Descargar respaldo / Cargar respaldo.
+- Los datos se guardan solo en el teléfono de cada admin (nada en el repo), así que distintos admins nunca se mezclan. Para pasar un grupo a otro teléfono: Ajustes → Descargar respaldo / Cargar respaldo.
+- En iPhone, Safari y el ícono de la pantalla de inicio guardan los datos por separado: usá siempre el mismo.
 - El resultado viaja dentro del link (codificado). El secreto depende de que el admin no abra los sobres ajenos.
 - Al abrir la app hay una intro de 5 segundos con música original (`music/intro.mp3`, compuesta y renderizada con `music/componer-intro.py`): suspenso y un estallido de alegría sincronizado con el título. Los teléfonos no dejan sonar una página sin tocarla, así que la intro empieza con "Tocá para empezar" y desde ahí corren juntas la animación y la música. Al abrir el sobre suena otra pieza (`music/sobre.mp3`, de `music/componer-sobre.py`): arpa mientras se abre, campanas y coro cuando aparece el nombre, y un vals de cajita musical.
 

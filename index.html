@@ -35,6 +35,10 @@
   #vApp{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
   header.top{position:sticky;top:0;z-index:20;background:var(--rojo);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 14px;box-shadow:0 2px 12px rgba(120,20,15,.25)}
   header.top h1{font-size:21px;font-weight:800;letter-spacing:-.2px}
+  .grupoBtn{display:inline-flex;align-items:center;gap:6px;margin-bottom:6px;padding:5px 11px;border-radius:20px;background:rgba(255,255,255,.16);color:#fff;font-size:12.5px;font-weight:700}
+  .grupo{display:flex;align-items:center;gap:12px;padding:14px;margin-bottom:10px;cursor:pointer}
+  .grupo.actual{border:2px solid var(--verde)}
+  .grupo .ic2{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:#f3ece1}
   header.top .sub{font-size:12.5px;opacity:.85;margin-top:2px}
   header.top::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:repeating-linear-gradient(90deg,#fff 0 10px,var(--verde) 10px 20px);opacity:.9}
   main{padding:20px 16px;max-width:640px;margin:0 auto}
@@ -251,6 +255,7 @@
 <div id="vApp" class="oculto">
   <div id="pull"><span id="pullTxt">⬇️ Deslizá para actualizar</span></div>
   <header class="top">
+    <button class="grupoBtn" id="btnGrupos">👥 <span id="grupoNombre">Mis grupos</span> ▾</button>
     <h1 id="hTitulo">Amigo Secreto 🎁</h1>
     <div class="sub" id="hSub"></div>
   </header>
@@ -296,7 +301,7 @@
 
     <section id="tabAjustes" class="oculto">
       <div class="card">
-        <label class="campo" style="margin-top:0">Nombre del evento</label>
+        <label class="campo" style="margin-top:0">Nombre del grupo / evento</label>
         <input id="cTitulo" placeholder="Amigo Secreto Navidad">
         <div class="fila">
           <div><label class="campo">Presupuesto</label><input id="cPresupuesto" placeholder="$20.000"></div>
@@ -316,13 +321,13 @@
       </div>
 
       <div class="card" style="margin-top:12px">
-        <h3 style="font-size:17px">💾 Pasar los datos a otro teléfono</h3>
-        <p class="ayuda" style="margin-top:6px">Descargá un respaldo y mandáselo al nuevo administrador. Él lo abre con "Cargar respaldo".</p>
+        <h3 style="font-size:17px">💾 Pasar este grupo a otro teléfono</h3>
+        <p class="ayuda" style="margin-top:6px">Descargá un respaldo de este grupo y mandáselo al nuevo administrador. Al abrirlo con "Cargar respaldo" se agrega como un grupo más.</p>
         <div class="fila" style="margin-top:10px">
           <button id="btnExportar" class="btn sec chico">⬇️ Descargar respaldo</button>
           <label class="btn sec chico">⬆️ Cargar respaldo<input id="fileImport" type="file" accept=".json,application/json" class="oculto"></label>
         </div>
-        <button id="btnBorrarTodo" class="btn peligro full chico" style="margin-top:10px">🗑 Borrar todo y empezar de cero</button>
+        <button id="btnBorrarTodo" class="btn peligro full chico" style="margin-top:10px">🗑 Borrar este grupo</button>
       </div>
       <button id="btnActualizar" class="btn sec full chico" style="margin-top:12px">🔄 Buscar actualización</button>
       <div class="version" id="versionTxt"></div>
@@ -400,6 +405,23 @@
   </div>
 </div>
 
+<!-- HOJA: GRUPOS -->
+<div class="hoja" id="hojaG" style="z-index:55">
+  <header>
+    <button class="btn chico" id="gCerrar">✕</button>
+    <h2>Mis grupos</h2>
+    <span style="width:60px"></span>
+  </header>
+  <div class="cuerpo">
+    <p class="ayuda" style="font-size:14px">Cada grupo tiene sus propios participantes, wishlists y sorteo. Tocá uno para abrirlo.</p>
+    <div id="listaGrupos" style="margin-top:12px"></div>
+    <div class="card" style="margin-top:6px">
+      <label class="campo" style="margin-top:0">Nuevo grupo</label>
+      <div class="fila"><input id="gNuevo" placeholder="Ej: Amigo secreto del trabajo"><button class="btn rojo chico" id="gCrear" style="flex:none">+ Crear</button></div>
+    </div>
+  </div>
+</div>
+
 <!-- HOJA: PEGAR LISTA -->
 <div class="hoja" id="hojaL" style="z-index:60">
   <header>
@@ -428,7 +450,7 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const VERSION = '2.10';
+const VERSION = '2.11';
 const $ = id => document.getElementById(id);
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let tTimer;
@@ -495,11 +517,26 @@ async function mostrarSobre(code){
 }
 
 /* ================= ADMIN: datos ================= */
-const LS = 'amigoSecreto.v2';
+const LS = 'amigoSecreto.v3', LS_VIEJO = 'amigoSecreto.v2';
 function nuevo(){ return { config:{ titulo:'Amigo Secreto Navidad ' + new Date().getFullYear(), presupuesto:'', fecha:'', mensaje:'' }, participantes:[], sorteo:null }; }
 let D;
-function cargar(){ try { D = JSON.parse(localStorage.getItem(LS)) || nuevo(); } catch(e){ D = nuevo(); } D.config = Object.assign(nuevo().config, D.config||{}); D.participantes = D.participantes||[]; }
-function guardar(){ try { localStorage.setItem(LS, JSON.stringify(D)); } catch(e){ toast('⚠️ No pude guardar en este teléfono'); } }
+/* Varios grupos en el mismo teléfono: { actual, grupos: { id: grupo } }. D es el grupo abierto. */
+let G;
+function normalizar(g){ g.config = Object.assign(nuevo().config, g.config||{}); g.participantes = g.participantes||[]; if (!g.id) g.id = uid(); if (g.sorteo === undefined) g.sorteo = null; return g; }
+function cargar(){
+  try { G = JSON.parse(localStorage.getItem(LS)); } catch(e){ G = null; }
+  if (!G || !G.grupos) {
+    G = { actual:'', grupos:{} };
+    let viejo = null; try { viejo = JSON.parse(localStorage.getItem(LS_VIEJO)); } catch(e){}
+    const g = normalizar(viejo && Array.isArray(viejo.participantes) ? viejo : nuevo());
+    G.grupos[g.id] = g; G.actual = g.id;
+  }
+  if (!G.grupos[G.actual]) G.actual = Object.keys(G.grupos)[0];
+  if (!G.actual) { const g = normalizar(nuevo()); G.grupos[g.id] = g; G.actual = g.id; }
+  D = normalizar(G.grupos[G.actual]);
+}
+function guardar(){ try { G.grupos[D.id] = D; G.actual = D.id; localStorage.setItem(LS, JSON.stringify(G)); } catch(e){ toast('⚠️ No pude guardar en este teléfono'); } }
+function abrirGrupo(id){ D = normalizar(G.grupos[id]); G.actual = id; guardar(); $('hojaG').classList.remove('abierta'); irATab('tabGente'); render(); }
 const uid = () => Math.random().toString(36).slice(2,9);
 const COLORES = ['#a8201a','#1f5f3f','#b8860b','#7a3e9d','#2a6f97','#c2571a','#3d7a5a','#9c2f5f'];
 const color = id => COLORES[[...String(id)].reduce((a,c)=>a+c.charCodeAt(0),0) % COLORES.length];
@@ -553,6 +590,7 @@ let tabActual = 'tabGente';
 function render(){
   const c = D.config;
   $('hTitulo').textContent = (c.titulo || 'Amigo Secreto') + ' 🎁';
+  const nG = Object.keys(G.grupos).length; $('grupoNombre').textContent = nG > 1 ? nG + ' grupos' : 'Mis grupos';
   const sub=[]; if(c.presupuesto) sub.push('💰 '+c.presupuesto); if(c.fecha) sub.push('📅 '+fechaLarga(c.fecha)); sub.push(D.participantes.length+' participantes');
   $('hSub').textContent = sub.join('  ·  ');
   renderGente(); renderSorteo(); renderAjustes();
@@ -832,27 +870,58 @@ function renderAjustes(){ const c=D.config; $('cTitulo').value=c.titulo||''; $('
 $('btnGuardarConfig').onclick = () => { const antes = JSON.stringify(D.config); const yaMandado = yaMandoAlgo(); D.config = { titulo:$('cTitulo').value.trim(), presupuesto:$('cPresupuesto').value.trim(), fecha:$('cFecha').value, mensaje:$('cMensaje').value.trim() }; const cambio = antes !== JSON.stringify(D.config); if (D.sorteo && cambio) pedirReenvio(); guardar(); render(); if (!(yaMandado && cambio)) toast('✓ Guardado'); };
 $('btnExportar').onclick = () => {
   const blob = new Blob([JSON.stringify(D)], { type:'application/json' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'amigo-secreto-respaldo-v' + VERSION + '.json'; a.click();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'amigo-secreto-' + (D.config.titulo||'grupo').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') + '-v' + VERSION + '.json'; a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
 };
 $('fileImport').onchange = async ev => {
   const f = ev.target.files[0]; ev.target.value=''; if (!f) return;
   try {
     const d = JSON.parse(await f.text()); if (!d || !Array.isArray(d.participantes)) throw 0;
-    if (D.participantes.length && !await confirmar('¿Reemplazar los datos?', 'Lo que hay en este teléfono se reemplaza por el respaldo.', 'Reemplazar')) return;
-    D = d; cargarNormalizar(); guardar(); render(); toast('✓ Respaldo cargado');
+    if (d.id && G.grupos[d.id] && !await confirmar('¿Reemplazar el grupo?', 'Ya tenés el grupo "' + (G.grupos[d.id].config.titulo||'') + '" en este teléfono. Se reemplaza por el del respaldo.', 'Reemplazar')) return;
+    const g = normalizar(d); G.grupos[g.id] = g; abrirGrupo(g.id); toast('✓ Grupo "' + g.config.titulo + '" cargado');
   } catch(e){ toast('⚠️ Ese archivo no es un respaldo válido'); }
 };
-function cargarNormalizar(){ D.config = Object.assign(nuevo().config, D.config||{}); D.participantes = D.participantes||[]; }
-$('btnBorrarTodo').onclick = async () => { if (await confirmar('¿Borrar todo?', 'Se borran participantes, wishlists y sorteo de este teléfono.', 'Borrar todo')) { D = nuevo(); guardar(); render(); } };
+$('btnBorrarTodo').onclick = async () => {
+  if (!await confirmar('¿Borrar "' + (D.config.titulo||'este grupo') + '"?', 'Se borran sus participantes, wishlists y sorteo. Los otros grupos no se tocan.', 'Borrar grupo')) return;
+  delete G.grupos[D.id];
+  const ids = Object.keys(G.grupos);
+  if (ids.length) abrirGrupo(ids[0]); else { D = normalizar(nuevo()); guardar(); irATab('tabGente'); render(); }
+  toast('🗑 Grupo borrado');
+};
+
+/* ---------- Grupos ---------- */
+function estadoGrupo(g){
+  const n = g.participantes.length, np = n + (n === 1 ? ' participante' : ' participantes');
+  if (!g.sorteo) return n ? np + ' · sin sortear' : 'Vacío';
+  const env = g.participantes.filter(p => (g.sorteo.estado||{})[p.id] === 'enviado').length;
+  return np + ' · ' + env + '/' + n + ' invitaciones enviadas';
+}
+function renderGrupos(){
+  const ids = Object.keys(G.grupos);
+  $('listaGrupos').innerHTML = ids.map(id => { const g = G.grupos[id]; return `
+    <div class="card grupo ${id===D.id?'actual':''}" data-g="${id}">
+      <div class="ic2">${g.sorteo ? '🎲' : '🎁'}</div>
+      <div style="flex:1;min-width:0"><div style="font-weight:700;font-size:16px">${esc(g.config.titulo||'Sin nombre')}</div><div class="ayuda" style="margin:2px 0 0">${esc(estadoGrupo(g))}</div></div>
+      ${id===D.id ? '<span class="chip ok">Abierto</span>' : '<div class="chev">›</div>'}
+    </div>`; }).join('');
+  document.querySelectorAll('[data-g]').forEach(el => el.onclick = () => { if (el.dataset.g !== D.id) { abrirGrupo(el.dataset.g); toast('👥 ' + (G.grupos[el.dataset.g].config.titulo||'')); } else $('hojaG').classList.remove('abierta'); });
+}
+$('btnGrupos').onclick = () => { guardar(); renderGrupos(); $('gNuevo').value=''; $('hojaG').classList.add('abierta'); };
+$('gCerrar').onclick = () => $('hojaG').classList.remove('abierta');
+$('gCrear').onclick = () => {
+  const n = $('gNuevo').value.trim(); if (!n) return toast('Poné un nombre para el grupo');
+  const g = normalizar(nuevo()); g.config.titulo = n; G.grupos[g.id] = g; abrirGrupo(g.id); toast('✨ Grupo "' + n + '" creado');
+};
+$('gNuevo').addEventListener('keydown', e => { if (e.key === 'Enter') $('gCrear').click(); });
 
 /* ---------- Tabs ---------- */
-document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => {
-  tabActual = b.dataset.tab;
-  document.querySelectorAll('nav.tabs button').forEach(x => x.classList.toggle('on', x === b));
-  ['tabGente','tabSorteo','tabAjustes'].forEach(t => $(t).classList.toggle('oculto', t !== tabActual));
-  render(); window.scrollTo(0,0);
-});
+function irATab(t){
+  tabActual = t;
+  document.querySelectorAll('nav.tabs button').forEach(x => x.classList.toggle('on', x.dataset.tab === t));
+  ['tabGente','tabSorteo','tabAjustes'].forEach(x => $(x).classList.toggle('oculto', x !== t));
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => { irATab(b.dataset.tab); render(); });
 $('fab').onclick = () => abrirPersona(null);
 
 /* ---------- Actualizar (deslizar hacia abajo en Ajustes) ---------- */
