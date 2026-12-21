@@ -104,7 +104,44 @@
   .modal{position:fixed;inset:0;z-index:80;background:rgba(30,20,10,.5);display:none;align-items:flex-end;justify-content:center;padding:12px}
   .modal.on{display:flex}
   .modal .card{width:100%;max-width:440px;margin-bottom:env(safe-area-inset-bottom)}
+  #pull{position:fixed;top:0;left:0;right:0;z-index:40;height:0;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;background:var(--verde);color:#fff;font-weight:700;font-size:14px;padding-bottom:0;transition:height .2s}
+  #pull.arrastrando{transition:none}
+  #pull span{padding:12px 0 10px}
   .version{text-align:center;color:#b5a48e;font-size:12px;margin:28px 0 8px}
+
+
+  /* ---------- Splash ---------- */
+  #splash{position:fixed;inset:0;z-index:200;overflow:hidden;background:linear-gradient(180deg,#0b1633 0%,#1b2a5c 55%,#3b2a5e 100%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s,transform .6s}
+  #splash.fuera{opacity:0;transform:scale(1.06);pointer-events:none}
+  #splash .luna{position:absolute;top:9%;right:12%;width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbe6,#f3e1a6 60%,#d9c27e);box-shadow:0 0 40px 10px rgba(255,240,190,.35)}
+  #splash .estrellita{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:titila 1.6s ease-in-out infinite}
+  @keyframes titila{0%,100%{opacity:.25}50%{opacity:1}}
+  #splash .trineo{position:absolute;top:13%;left:110%;font-size:28px;white-space:nowrap;animation:vuela 4.2s .3s cubic-bezier(.4,.1,.6,.9) forwards;filter:drop-shadow(0 0 6px rgba(255,255,255,.4))}
+  @keyframes vuela{0%{left:110%;transform:translateY(20px) rotate(4deg)}50%{transform:translateY(-14px) rotate(-3deg)}100%{left:-80%;transform:translateY(-40px) rotate(-6deg)}}
+  #splash .copo{position:absolute;top:-12px;color:#fff;animation:cae linear infinite;opacity:.85}
+  #splash .arbol{position:relative;width:190px;height:230px;margin-top:20px}
+  #splash .arbol svg{width:100%;height:100%;overflow:visible}
+  #splash .capa{transform-origin:95px 230px;transform:scale(0);animation:crece .55s cubic-bezier(.3,1.6,.5,1) forwards}
+  @keyframes crece{to{transform:scale(1)}}
+  #splash .luz{opacity:0;animation:prende .4s forwards,brilla 1s ease-in-out infinite alternate}
+  @keyframes prende{to{opacity:1}}
+  @keyframes brilla{from{filter:brightness(.7)}to{filter:brightness(1.4) drop-shadow(0 0 4px currentColor)}}
+  #splash .estrellaTop{transform-origin:95px 18px;transform:scale(0) rotate(-180deg);animation:estrellaIn .7s 1.7s cubic-bezier(.3,1.6,.5,1) forwards}
+  @keyframes estrellaIn{to{transform:scale(1) rotate(0)}}
+  #splash .estrellaTop polygon{filter:drop-shadow(0 0 10px #ffd84d)}
+  #splash .regalos{display:flex;gap:10px;margin-top:-18px;font-size:34px}
+  #splash .regalos span{transform:translateY(60px);opacity:0;animation:salta .6s cubic-bezier(.3,1.7,.5,1) forwards}
+  @keyframes salta{to{transform:none;opacity:1}}
+  #splash h1{font:800 40px/1 Fraunces,Georgia,serif;margin-top:22px;letter-spacing:-.5px;text-shadow:0 4px 20px rgba(0,0,0,.4)}
+  #splash h1 span{display:inline-block;opacity:0;transform:translateY(18px);animation:letra .45s forwards}
+  @keyframes letra{to{opacity:1;transform:none}}
+  #splash .sub{margin-top:8px;opacity:0;animation:prende .6s 3s forwards;font-size:15px;color:#ffe9b0}
+  #splash .barraS{position:absolute;bottom:calc(40px + env(safe-area-inset-bottom));width:150px;height:4px;border-radius:4px;background:rgba(255,255,255,.18);overflow:hidden}
+  #splash .barraS i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd84d,#ff6b5e);animation:carga 5s linear forwards}
+  @keyframes carga{to{width:100%}}
+  #splash .sonido{position:absolute;bottom:calc(58px + env(safe-area-inset-bottom));font-size:13px;opacity:.8;animation:titila 1.4s ease-in-out infinite}
+  #splash .saltar{position:absolute;top:calc(14px + env(safe-area-inset-top));left:16px;font-size:13px;color:#fff;opacity:.6;padding:6px 10px}
+  #splash .suelo{position:absolute;bottom:0;left:-10%;right:-10%;height:22%;background:radial-gradient(ellipse at 50% 0%,#f4f7ff,#d8e2f5 60%,#b9c8e6);border-radius:50% 50% 0 0/30% 30% 0 0}
 
   /* ---------- Sobre (lo que ve cada participante) ---------- */
   #vSobre{min-height:100vh;background:radial-gradient(circle at 50% 0%,#c7352d 0%,#8e1813 55%,#5e0f0b 100%);color:#fff;padding:calc(24px + env(safe-area-inset-top)) 18px 40px;overflow-x:hidden}
@@ -148,6 +185,29 @@
 </head>
 <body>
 
+<!-- ================= SPLASH ================= -->
+<div id="splash">
+  <div class="luna"></div>
+  <div class="trineo">🦌🦌🦌🛷🎅</div>
+  <div class="suelo"></div>
+  <button class="saltar" id="saltar">Saltar ›</button>
+  <div class="arbol">
+    <svg viewBox="0 0 190 230">
+      <rect x="84" y="200" width="22" height="28" rx="3" fill="#7a4a24" class="capa" style="animation-delay:.1s"/>
+      <polygon points="95,120 20,205 170,205" fill="#1f6b43" class="capa" style="animation-delay:.25s"/>
+      <polygon points="95,75 35,150 155,150" fill="#24804f" class="capa" style="animation-delay:.55s"/>
+      <polygon points="95,30 50,100 140,100" fill="#2c9a5f" class="capa" style="animation-delay:.85s"/>
+      <g id="luces"></g>
+      <g class="estrellaTop"><polygon points="95,2 100,14 113,14 103,22 107,35 95,27 83,35 87,22 77,14 90,14" fill="#ffd84d"/></g>
+    </svg>
+  </div>
+  <div class="regalos"><span style="animation-delay:2.1s">🎁</span><span style="animation-delay:2.3s">🧸</span><span style="animation-delay:2.5s">🎁</span></div>
+  <h1 id="splashTitulo"></h1>
+  <div class="sub">🤫 Cada uno tiene su sobre secreto</div>
+  <div class="sonido" id="splashSonido">🔊 Tocá la pantalla para la música</div>
+  <div class="barraS"><i></i></div>
+</div>
+
 <!-- ================= SOBRE (vista del participante) ================= -->
 <div id="vSobre" class="oculto">
   <div class="nieve" id="nieve"></div>
@@ -178,6 +238,7 @@
 
 <!-- ================= ADMIN ================= -->
 <div id="vApp" class="oculto">
+  <div id="pull"><span id="pullTxt">⬇️ Deslizá para actualizar</span></div>
   <header class="top">
     <h1 id="hTitulo">Amigo Secreto 🎁</h1>
     <div class="sub" id="hSub"></div>
@@ -186,7 +247,7 @@
   <main>
     <section id="tabGente">
       <div class="resumen" id="resumen"></div>
-      <div id="avisoSorteado" class="aviso info oculto" style="margin:0 0 12px">🔒 El sorteo ya se hizo. Podés corregir nombres y wishlists, pero las invitaciones que ya mandaste no se actualizan solas.</div>
+      <div id="avisoSorteado" class="aviso info oculto" style="margin:0 0 12px">🎲 El sorteo ya se hizo. Podés seguir editando: si agregás o quitás a alguien, o cambiás reglas, se vuelve a sortear solo.</div>
       <div class="lista" id="listaGente"></div>
     </section>
 
@@ -215,9 +276,9 @@
         <div id="listaInv" style="margin-top:12px"></div>
 
         <div class="card" style="margin-top:12px">
-          <h3 style="font-size:17px">Rehacer</h3>
-          <p class="ayuda">Borra el sorteo para volver a sortear (por ejemplo si se suma alguien). Los links que ya mandaste dejan de valer: hay que mandar todo de nuevo.</p>
-          <button id="btnReiniciar" class="btn peligro full chico" style="margin-top:10px">↺ Reiniciar sorteo</button>
+          <h3 style="font-size:17px">Volver a sortear</h3>
+          <p class="ayuda">Hace un sorteo nuevo con los mismos participantes. Hay que mandar todas las invitaciones de nuevo (el mensaje avisa que reemplaza al anterior).</p>
+          <button id="btnReiniciar" class="btn peligro full chico" style="margin-top:10px">🎲 Volver a sortear</button>
         </div>
       </div>
     </section>
@@ -240,6 +301,7 @@
         <h3 style="font-size:17px">📱 Usarla como app</h3>
         <p class="ayuda" style="margin-top:6px"><b>iPhone:</b> en Safari tocá Compartir → "Agregar a pantalla de inicio".<br><b>Android:</b> en Chrome tocá ⋮ → "Agregar a la pantalla principal".</p>
         <p class="ayuda">Los datos se guardan <b>en este teléfono</b>. Quien usa la app en su teléfono es el administrador.</p>
+        <p class="ayuda">Para actualizar la app: en esta pantalla deslizá hacia abajo desde arriba. Tus datos no se pierden.</p>
       </div>
 
       <div class="card" style="margin-top:12px">
@@ -251,6 +313,7 @@
         </div>
         <button id="btnBorrarTodo" class="btn peligro full chico" style="margin-top:10px">🗑 Borrar todo y empezar de cero</button>
       </div>
+      <button id="btnActualizar" class="btn sec full chico" style="margin-top:12px">🔄 Buscar actualización</button>
       <div class="version" id="versionTxt"></div>
     </section>
   </main>
@@ -354,7 +417,7 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const VERSION = '2.1';
+const VERSION = '2.4';
 const $ = id => document.getElementById(id);
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let tTimer;
@@ -392,7 +455,7 @@ async function mostrarSobre(code){
   try { d = await decodificar(code); } catch(e){ document.body.innerHTML='<div style="padding:40px;text-align:center;font-family:sans-serif">😕 Este link está incompleto. Pedile a quien organiza que te lo mande de nuevo.</div>'; return; }
   document.title = '🎁 Sobre para ' + (d.g ? d.g : d.p);
   $('vSobre').classList.remove('oculto'); nieve();
-  $('sEvento').textContent = d.t || 'Amigo Secreto';
+  $('sEvento').textContent = (d.t || 'Amigo Secreto') + (d.n > 1 ? ' · sorteo n.º ' + d.n : '');
   $('sPara').textContent = 'Para: ' + (d.g || d.p);
   $('sTituloSobre').textContent = d.g ? ('Sobre de ' + d.p + ' 🎁') : ('¡' + d.p + ', tenés un sobre! 🎁');
   $('sNoSos').textContent = '¿No sos ' + (d.g || d.p) + '? Cerrá esta página 🙈';
@@ -415,7 +478,7 @@ async function mostrarSobre(code){
       ${x[1] ? `<a href="${esc(/^https?:\/\//i.test(x[1]) ? x[1] : 'https://' + x[1])}" target="_blank" rel="noopener">Ver producto →</a>` : ''}
     </div>`).join('') : '<div class="regalo"><div class="t">No dejó wishlist… 😄</div><div class="d">¡Momento de ser creativo!</div></div>');
   $('sobre').onclick = () => {
-    $('sobre').classList.add('abierto');
+    $('sobre').classList.add('abierto'); jingle();
     setTimeout(() => { $('sobreCerrado').classList.add('oculto'); $('revela').classList.add('on'); window.scrollTo(0,0); confeti(); }, 750);
   };
 }
@@ -482,7 +545,7 @@ function render(){
   const sub=[]; if(c.presupuesto) sub.push('💰 '+c.presupuesto); if(c.fecha) sub.push('📅 '+fechaLarga(c.fecha)); sub.push(D.participantes.length+' participantes');
   $('hSub').textContent = sub.join('  ·  ');
   renderGente(); renderSorteo(); renderAjustes();
-  $('fab').classList.toggle('oculto', !!D.sorteo || tabActual !== 'tabGente');
+  $('fab').classList.toggle('oculto', tabActual !== 'tabGente');
 }
 function chips(p){
   const ch=[], n=(p.wishlist||[]).length;
@@ -490,7 +553,7 @@ function chips(p){
   if (p.gestionadoPor) ch.push(`<span class="chip">📨 vía ${esc((porId(p.gestionadoPor)||{}).nombre||'?')}</span>`);
   if ((p.excluidos||[]).length) ch.push(`<span class="chip">🚫 ${p.excluidos.map(id=>esc((porId(id)||{}).nombre||'')).join(', ')}</span>`);
   if (p.regalaFijo) ch.push(`<span class="chip">📌 → ${esc((porId(p.regalaFijo)||{}).nombre||'?')}</span>`);
-  if (D.sorteo) { const e=(D.sorteo.estado||{})[p.id]; ch.push(e==='enviado' ? '<span class="chip ok">✅ enviado</span>' : e==='copiado' ? '<span class="chip azul">📋 copiado</span>' : '<span class="chip warn">⏳ por enviar</span>'); }
+  if (D.sorteo) { const e=(D.sorteo.estado||{})[p.id]; ch.push(e==='enviado' ? '<span class="chip ok">✅ enviado</span>' : e==='copiado' ? '<span class="chip azul">📋 copiado</span>' : e==='reenviar' ? '<span class="chip err">🔄 reenviar</span>' : '<span class="chip warn">⏳ por enviar</span>'); }
   return ch.join('');
 }
 function renderGente(){
@@ -507,7 +570,7 @@ function renderGente(){
 let E = null;
 function abrirPersona(id){
   E = id ? JSON.parse(JSON.stringify(porId(id))) : { id:'', nombre:'', telefono:'', gestionadoPor:'', excluidos:[], regalaFijo:'', wishlist:[] };
-  const sorteado = !!D.sorteo, otros = D.participantes.filter(x => x.id !== E.id);
+  const sorteado = false, otros = D.participantes.filter(x => x.id !== E.id);
   $('pTituloHoja').textContent = id ? E.nombre : 'Nuevo participante';
   $('pNombre').value = E.nombre; $('pTel').value = E.telefono || '';
   $('pGestor').innerHTML = `<option value="">A él/ella mismo/a</option>` + otros.filter(x=>!x.gestionadoPor).map(x=>`<option value="${x.id}">A ${esc(x.nombre)} (compra por él/ella)</option>`).join('');
@@ -533,22 +596,61 @@ function renderDeseos(){
   $('pDeseos').querySelectorAll('[data-borra]').forEach(el => el.onclick = async () => { if (await confirmar('¿Quitar este regalo?', ws[+el.dataset.borra].titulo, 'Quitar')) { ws.splice(+el.dataset.borra,1); renderDeseos(); } });
 }
 $('pCerrar').onclick = () => $('hojaP').classList.remove('abierta');
-$('pGuardar').onclick = () => {
+/* ---------- Cambios después del sorteo ---------- */
+const firmaReglas = ps => JSON.stringify(ps.map(p => [p.id, p.gestionadoPor||'', (p.excluidos||[]).slice().sort(), p.regalaFijo||'']).sort());
+const firmaContenido = ps => JSON.stringify(ps.map(p => [p.id, p.nombre, p.wishlist]).sort());
+const yaMandoAlgo = () => !!D.sorteo && Object.values(D.sorteo.estado||{}).some(e => e === 'copiado' || e === 'enviado');
+/** Aplica un cambio; si ya hay sorteo decide si re-sortear o pedir reenviar. Devuelve false si se canceló. */
+async function aplicarCambio(nuevaLista){
+  if (!D.sorteo) { D.participantes = nuevaLista; return true; }
+  if (firmaReglas(nuevaLista) !== firmaReglas(D.participantes)) {
+    const ok = await confirmar('Se va a sortear de nuevo', 'Como cambiaron los participantes o las reglas, la app hace un sorteo nuevo.' + (yaMandoAlgo() ? '\n\nHay que volver a mandar TODAS las invitaciones. El mensaje nuevo avisa que reemplaza al anterior.' : ''), '🎲 Guardar y sortear');
+    if (!ok) return false;
+    const previo = D.participantes; D.participantes = nuevaLista;
+    const { err } = problemas();
+    if (err.length) { D.participantes = previo; toast('⚠️ ' + err[0], 4500); return false; }
+    const a = sortear(nuevaLista);
+    D.sorteo = { fecha: new Date().toISOString(), a: ofuscar(a), estado: {}, n: (D.sorteo.n || 1) + 1 };
+    toast('🎲 ¡Nuevo sorteo hecho! Mandá las invitaciones', 3500);
+    return true;
+  }
+  const cambioContenido = firmaContenido(nuevaLista) !== firmaContenido(D.participantes);
+  D.participantes = nuevaLista;
+  if (cambioContenido) pedirReenvio();
+  return true;
+}
+/** Cambió una wishlist, un nombre o los datos del evento: los sobres ya mandados quedaron viejos.
+ *  Se marcan TODOS para reenviar, así no se revela quién le regala a quién. */
+function pedirReenvio(){
+  if (!yaMandoAlgo()) return;
+  const st = D.sorteo.estado;
+  Object.keys(st).forEach(id => { if (st[id] === 'copiado' || st[id] === 'enviado') st[id] = 'reenviar'; });
+  toast('🔄 Cambió algo de los sobres\nHay que reenviar las invitaciones', 3800);
+}
+
+$('pGuardar').onclick = async () => {
   E.nombre = $('pNombre').value.trim(); E.telefono = $('pTel').value.trim(); E.gestionadoPor = $('pGestor').value; E.regalaFijo = $('pFijo').value;
   if (!E.nombre) return toast('Poné un nombre');
   if (D.participantes.some(x => x.id !== E.id && x.nombre.toLowerCase() === E.nombre.toLowerCase())) return toast('Ya hay alguien con ese nombre');
   if (E.regalaFijo && E.excluidos.includes(E.regalaFijo)) return toast('La asignación fija choca con "No se sortea con…"');
   if (E.regalaFijo && E.regalaFijo === E.gestionadoPor) return toast('No puede regalarle a quien recibe su sobre');
   if (E.regalaFijo) { const o = D.participantes.find(x => x.id !== E.id && x.regalaFijo === E.regalaFijo); if (o) return toast(porId(E.regalaFijo).nombre + ' ya está asignado fijo a ' + o.nombre); }
-  if (!E.id) { E.id = uid(); D.participantes.push(E); } else D.participantes = D.participantes.map(x => x.id === E.id ? E : x);
-  // exclusiones en ambos sentidos
-  D.participantes.forEach(x => { if (x.id === E.id) return; x.excluidos = (x.excluidos||[]).filter(e => e !== E.id); if (E.excluidos.includes(x.id)) x.excluidos.push(E.id); });
-  guardar(); $('hojaP').classList.remove('abierta'); render(); toast('✓ Guardado');
+  const P = JSON.parse(JSON.stringify(E));
+  if (!P.id) P.id = uid();
+  let lista = JSON.parse(JSON.stringify(D.participantes));
+  if (lista.some(x => x.id === P.id)) lista = lista.map(x => x.id === P.id ? P : x); else lista.push(P);
+  lista.forEach(x => { if (x.id === P.id) return; x.excluidos = (x.excluidos||[]).filter(e => e !== P.id); if (P.excluidos.includes(x.id)) x.excluidos.push(P.id); });
+  const habiaSorteo = !!D.sorteo, nAntes = habiaSorteo ? (D.sorteo.n||1) : 0, mandado = yaMandoAlgo();
+  if (!await aplicarCambio(lista)) return;
+  guardar(); $('hojaP').classList.remove('abierta'); render();
+  if (!habiaSorteo || ((D.sorteo.n||1) === nAntes && !(mandado && !yaMandoAlgo()))) toast('✓ Guardado');
 };
 $('pEliminar').onclick = async () => {
   if (!await confirmar('¿Eliminar a ' + E.nombre + '?', 'Se borra con su wishlist.', 'Eliminar')) return;
-  const id = E.id; D.participantes = D.participantes.filter(x => x.id !== id);
-  D.participantes.forEach(x => { x.excluidos=(x.excluidos||[]).filter(e=>e!==id); if(x.gestionadoPor===id) x.gestionadoPor=''; if(x.regalaFijo===id) x.regalaFijo=''; });
+  const id = E.id;
+  const lista = JSON.parse(JSON.stringify(D.participantes)).filter(x => x.id !== id);
+  lista.forEach(x => { x.excluidos=(x.excluidos||[]).filter(e=>e!==id); if(x.gestionadoPor===id) x.gestionadoPor=''; if(x.regalaFijo===id) x.regalaFijo=''; });
+  if (!await aplicarCambio(lista)) return;
   guardar(); $('hojaP').classList.remove('abierta'); render();
 };
 
@@ -648,10 +750,10 @@ function renderSorteo(){
       <div class="cab"><div class="avatar" style="background:${color(p.id)}">${esc(p.nombre[0].toUpperCase())}</div>
         <div style="flex:1;min-width:0"><div style="font-weight:700;font-size:16px">${p.gestionadoPor ? 'Sobre de ' + esc(p.nombre) : esc(p.nombre)}</div>
         <div class="ayuda" style="margin:0">Mandar a: <b>${esc(dest.nombre)}</b>${dest.telefono ? ' · ' + esc(dest.telefono) : ''}</div></div>
-        ${e==='enviado' ? '<span class="chip ok">✅ Enviado</span>' : e==='copiado' ? '<span class="chip azul">📋 Copiado</span>' : '<span class="chip warn">⏳ Pendiente</span>'}</div>
+        ${e==='enviado' ? '<span class="chip ok">✅ Enviado</span>' : e==='copiado' ? '<span class="chip azul">📋 Copiado</span>' : e==='reenviar' ? '<span class="chip err">🔄 Reenviar</span>' : '<span class="chip warn">⏳ Pendiente</span>'}</div>
       <div class="acciones">
-        <button class="btn ${e?'sec':'rojo'} chico" data-copiar="${p.id}">📋 ${e ? 'Copiar de nuevo' : 'Mandar invitación'}</button>
-        ${e==='enviado' ? `<button class="btn sec chico" data-desmarcar="${p.id}">↩︎ Desmarcar</button>` : `<button class="btn prim chico" data-enviado="${p.id}" ${e?'':'disabled'}>✓ Marcar enviado</button>`}
+        <button class="btn ${e && e!=='reenviar'?'sec':'rojo'} chico" data-copiar="${p.id}">📋 ${e==='reenviar' ? 'Reenviar invitación' : e ? 'Copiar de nuevo' : 'Mandar invitación'}</button>
+        ${e==='enviado' ? `<button class="btn sec chico" data-desmarcar="${p.id}">↩︎ Desmarcar</button>` : `<button class="btn prim chico" data-enviado="${p.id}" ${e==='copiado'?'':'disabled'}>✓ Marcar enviado</button>`}
         ${tel ? `<a class="btn wa chico" style="grid-column:1/-1" href="#" data-wa="${p.id}">💬 Abrir chat de ${esc(dest.nombre)} con el mensaje</a>` : ''}
       </div></div>`;
   }).join('');
@@ -665,7 +767,8 @@ function marcar(id, estado){ D.sorteo.estado = D.sorteo.estado || {}; D.sorteo.e
 async function armarMensaje(id){
   const asign = desofuscar(D.sorteo.a);
   const g = porId(id), r = porId(asign[id]), gestor = g.gestionadoPor ? porId(g.gestionadoPor) : null, c = D.config;
-  const datos = { t:c.titulo, b:c.presupuesto, f:c.fecha, m:c.mensaje, p:g.nombre, g: gestor ? gestor.nombre : '', r:r.nombre,
+  const nS = D.sorteo.n || 1;
+  const datos = { n:nS, t:c.titulo, b:c.presupuesto, f:c.fecha, m:c.mensaje, p:g.nombre, g: gestor ? gestor.nombre : '', r:r.nombre,
     w:(r.wishlist||[]).map(w => [w.titulo, w.link, w.detalle, w.precio, w.top ? 1 : 0]) };
   const url = location.origin + location.pathname + '#s=' + await codificar(datos);
   const extra = [];
@@ -675,7 +778,8 @@ async function armarMensaje(id){
   const cuerpo = gestor
     ? `🎅 *¡Jo jo jo, ${gestor.nombre}!*\n\nTe llegó el sobre de *${g.nombre}* para el *${t}* 🎁 Como vos comprás por ${g.nombre}, abrilo acá:\n\n👉 ${url}`
     : `🎅 *¡Jo jo jo, ${g.nombre}!*\n\nLos duendes ya hicieron el sorteo del *${t}* y tenés un sobre esperándote 🎁✨\n\nAbrilo acá (es solo para vos):\n👉 ${url}`;
-  return cuerpo + (extra.length ? '\n\n' + extra.join('\n') : '') + '\n\n🤫 ¡Shhh! No se lo cuentes a nadie.';
+  const aviso = nS > 1 ? `\n\n⚠️ *Ojo: hubo un cambio y se volvió a sortear (sorteo n.º ${nS}).* Este sobre reemplaza a cualquier otro que te haya llegado antes.` : '';
+  return cuerpo + aviso + (extra.length ? '\n\n' + extra.join('\n') : '') + '\n\n🤫 ¡Shhh! No se lo cuentes a nadie.';
 }
 async function copiarTexto(txt){
   try { await navigator.clipboard.writeText(txt); return true; }
@@ -705,13 +809,16 @@ $('btnSortear').onclick = async () => {
 };
 function confetiMini(){ for(let i=0;i<24;i++){ const c=document.createElement('div'); c.className='confeti'; c.textContent=['🎉','🎁','✨','🎄'][i%4]; c.style.left=Math.random()*100+'vw'; c.style.animationDelay=(Math.random()*.6)+'s'; document.body.appendChild(c); setTimeout(()=>c.remove(),3500);} }
 $('btnReiniciar').onclick = async () => {
-  if (!await confirmar('¿Reiniciar el sorteo?', 'Se borra el resultado actual y los links que ya mandaste quedan desactualizados. Después hay que sortear y mandar todo de nuevo.', 'Reiniciar')) return;
-  D.sorteo = null; guardar(); render();
+  if (!await confirmar('¿Volver a sortear?', 'Se hace un sorteo nuevo y hay que mandar todas las invitaciones de nuevo. El mensaje avisa que reemplaza al anterior.', '🎲 Sortear de nuevo')) return;
+  const a = sortear(D.participantes);
+  if (!a) return toast('⚠️ No hay forma de sortear con estas reglas');
+  D.sorteo = { fecha: new Date().toISOString(), a: ofuscar(a), estado: {}, n: (D.sorteo.n || 1) + 1 };
+  guardar(); render(); confetiMini(); toast('🎲 ¡Nuevo sorteo hecho! Mandá las invitaciones', 3500);
 };
 
 /* ---------- Ajustes ---------- */
 function renderAjustes(){ const c=D.config; $('cTitulo').value=c.titulo||''; $('cPresupuesto').value=c.presupuesto||''; $('cFecha').value=c.fecha||''; $('cMensaje').value=c.mensaje||''; }
-$('btnGuardarConfig').onclick = () => { D.config = { titulo:$('cTitulo').value.trim(), presupuesto:$('cPresupuesto').value.trim(), fecha:$('cFecha').value, mensaje:$('cMensaje').value.trim() }; guardar(); render(); toast('✓ Guardado'); };
+$('btnGuardarConfig').onclick = () => { const antes = JSON.stringify(D.config); const yaMandado = yaMandoAlgo(); D.config = { titulo:$('cTitulo').value.trim(), presupuesto:$('cPresupuesto').value.trim(), fecha:$('cFecha').value, mensaje:$('cMensaje').value.trim() }; const cambio = antes !== JSON.stringify(D.config); if (D.sorteo && cambio) pedirReenvio(); guardar(); render(); if (!(yaMandado && cambio)) toast('✓ Guardado'); };
 $('btnExportar').onclick = () => {
   const blob = new Blob([JSON.stringify(D)], { type:'application/json' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'amigo-secreto-respaldo-v' + VERSION + '.json'; a.click();
@@ -737,11 +844,95 @@ document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => {
 });
 $('fab').onclick = () => abrirPersona(null);
 
+/* ---------- Actualizar (deslizar hacia abajo en Ajustes) ---------- */
+async function buscarActualizacion(){
+  toast('🔄 Buscando actualización…', 1500);
+  try {
+    const r = await fetch(location.pathname + '?check=' + Date.now(), { cache:'no-store' });
+    const t = await r.text();
+    const m = t.match(/const VERSION = '([\d.]+)'/);
+    if (m && m[1] !== VERSION) { toast('⬇️ Actualizando a la v' + m[1] + '…', 2000); setTimeout(() => location.replace(location.pathname + '?u=' + Date.now()), 600); }
+    else toast('✓ Ya tenés la última versión (v' + VERSION + ')');
+  } catch(e){ toast('⚠️ Sin conexión. Probá de nuevo'); }
+}
+$('btnActualizar').onclick = buscarActualizacion;
+(function(){
+  let y0 = null, dy = 0; const pull = $('pull'), txt = $('pullTxt'), UMBRAL = 80;
+  document.addEventListener('touchstart', e => {
+    if (tabActual !== 'tabAjustes' || window.scrollY > 0 || document.querySelector('.hoja.abierta')) { y0 = null; return; }
+    y0 = e.touches[0].clientY; dy = 0;
+  }, { passive:true });
+  document.addEventListener('touchmove', e => {
+    if (y0 === null) return;
+    dy = e.touches[0].clientY - y0;
+    if (dy <= 0) { pull.style.height = '0'; return; }
+    pull.classList.add('arrastrando');
+    pull.style.height = Math.min(dy * .5, 70) + 'px';
+    txt.textContent = dy > UMBRAL ? '🔄 Soltá para actualizar' : '⬇️ Deslizá para actualizar';
+  }, { passive:true });
+  document.addEventListener('touchend', () => {
+    if (y0 === null) return;
+    pull.classList.remove('arrastrando'); pull.style.height = '0';
+    if (dy > UMBRAL) buscarActualizacion();
+    y0 = null; dy = 0;
+  });
+})();
+
+/* ================= Música y splash ================= */
+let AC = null;
+function audio(){ try { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch(e){} return AC; }
+/* "Jingle Bells" (James Lord Pierpont, 1857 — dominio público), tocada con campanitas sintetizadas */
+function jingle(){
+  const ac = audio(); if (!ac) return;
+  const N = { C5:523.25, D5:587.33, E5:659.25, F5:698.46, G5:783.99, C6:1046.5, G4:392 };
+  const b = 0.21; // duración de un tiempo (segundos)
+  const mel = [['E5',1],['E5',1],['E5',2],['E5',1],['E5',1],['E5',2],['E5',1],['G5',1],['C5',1.5],['D5',.5],['E5',4],
+               ['F5',1],['F5',1],['F5',1.5],['F5',.5],['F5',1],['E5',1],['E5',1],['E5',.5],['E5',.5],['G5',1],['G5',1],['F5',1],['D5',1],['C5',4]];
+  const t0 = ac.currentTime + 0.05, master = ac.createGain(); master.gain.value = .22; master.connect(ac.destination);
+  let t = t0;
+  mel.forEach(([n, d]) => { campana(ac, master, N[n], t, d*b); t += d*b; });
+  for (let x = t0; x < t; x += b) cascabel(ac, master, x, (Math.round((x-t0)/b) % 2) ? .25 : .45); // cascabeles del trineo
+}
+function campana(ac, out, f, t, d){
+  [[1,.6,'triangle'],[2,.18,'sine'],[3.01,.08,'sine']].forEach(([m, v, tipo]) => {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = tipo; o.frequency.value = f*m; o.connect(g); g.connect(out);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t+.01); g.gain.exponentialRampToValueAtTime(.001, t + Math.max(.35, d*1.6));
+    o.start(t); o.stop(t + Math.max(.4, d*1.7));
+  });
+}
+function cascabel(ac, out, t, v){
+  const n = ac.sampleRate * .08, buf = ac.createBuffer(1, n, ac.sampleRate), ch = buf.getChannelData(0);
+  for (let i=0;i<n;i++) ch[i] = (Math.random()*2-1) * Math.pow(1 - i/n, 3);
+  const s = ac.createBufferSource(), hp = ac.createBiquadFilter(), g = ac.createGain();
+  hp.type = 'highpass'; hp.frequency.value = 6500; g.gain.value = v * .5;
+  s.buffer = buf; s.connect(hp); hp.connect(g); g.connect(out); s.start(t);
+}
+function splash(alTerminar){
+  const sp = $('splash');
+  const tit = 'Amigo Secreto'; $('splashTitulo').innerHTML = [...tit].map((c,i)=>`<span style="animation-delay:${2.4 + i*.06}s">${c===' '?'&nbsp;':c}</span>`).join('');
+  for (let i=0;i<40;i++){ const s=document.createElement('div'); s.className='estrellita'; s.style.left=Math.random()*100+'%'; s.style.top=Math.random()*55+'%'; s.style.animationDelay=(Math.random()*1.6)+'s'; sp.appendChild(s); }
+  for (let i=0;i<30;i++){ const s=document.createElement('div'); s.className='copo'; s.textContent=Math.random()<.5?'❄':'•'; s.style.left=Math.random()*100+'%'; s.style.fontSize=(8+Math.random()*12)+'px'; s.style.animationDuration=(4+Math.random()*5)+'s'; s.style.animationDelay=(-Math.random()*6)+'s'; sp.appendChild(s); }
+  const colores = ['#ff5a4f','#ffd84d','#5ec8ff','#ff8ad8','#ffffff'], pos = [[60,190],[95,185],[130,190],[45,170],[150,172],[75,140],[115,138],[60,128],[130,130],[85,95],[108,92],[95,60],[78,82],[112,78]];
+  $('luces').innerHTML = pos.map(([x,y],i)=>{ const c=colores[i%colores.length]; return `<circle cx="${x}" cy="${y}" r="4.5" fill="${c}" style="color:${c};animation-delay:${1.1 + i*.07}s,${(i%3)*.3}s" class="luz"/>`; }).join('');
+  let musica = false;
+  const tocar = () => { if (musica) return; musica = true; jingle(); $('splashSonido').style.visibility='hidden'; };
+  // Si el navegador ya permite audio, suena solo; si no, al primer toque.
+  try { const ac = audio(); if (ac && ac.state === 'running') tocar(); } catch(e){}
+  sp.addEventListener('pointerdown', e => { if (e.target.id !== 'saltar') tocar(); });
+  let listo = false;
+  const fin = () => { if (listo) return; listo = true; sp.classList.add('fuera'); setTimeout(()=>{ sp.remove(); alTerminar && alTerminar(); }, 600); };
+  $('saltar').onclick = fin;
+  setTimeout(fin, 5000);
+}
+
 /* ================= Inicio ================= */
+if (/[?&]u=/.test(location.search)) { history.replaceState(null, '', location.pathname); setTimeout(() => toast('✨ App actualizada a la v' + VERSION), 400); }
 $('versionTxt').textContent = 'Amigo Secreto · v' + VERSION;
 const h = location.hash.match(/^#s=(.+)$/);
 if (h) mostrarSobre(h[1]);
 else { cargar(); $('vApp').classList.remove('oculto'); render(); }
+splash();
 </script>
 </body>
 </html>

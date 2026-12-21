@@ -1,4 +1,4 @@
-# Amigo Secreto 🎁 — v2.1
+# Amigo Secreto 🎁 — v2.4
 
 👉 **App:** https://pablomauch.github.io/amigo-secreto
 
@@ -11,9 +11,16 @@ App para organizar el amigo secreto familiar desde el teléfono. No hay que inst
 4. **Mandar invitación:** copia un mensaje con el link del sobre. El admin lo pega en el WhatsApp de esa persona y lo marca como **enviado**.
 5. Cada uno abre su link, toca el sobre y ve a quién le regala y su wishlist. 🎉
 
+## Cambios después del sorteo
+- **Agregar o quitar a alguien, o cambiar reglas:** la app vuelve a sortear sola (avisa antes). Hay que mandar todas las invitaciones de nuevo; el mensaje avisa que reemplaza al anterior.
+- **Cambiar una wishlist, un nombre o los datos del evento:** no se re-sortea, pero todas las invitaciones ya mandadas quedan marcadas para **reenviar**.
+
+## Actualizar la app
+En **Ajustes**, deslizá hacia abajo desde arriba (o tocá "Buscar actualización"). Los datos no se pierden.
+
 ## Bueno saber
 - Los datos se guardan en el teléfono del admin. Para pasarlos a otro teléfono: Ajustes → Descargar respaldo / Cargar respaldo.
 - El resultado viaja dentro del link (codificado). El secreto depende de que el admin no abra los sobres ajenos.
-- Si se cambia una wishlist después de mandar las invitaciones, hay que volver a mandar las invitaciones (el link guarda la wishlist del momento).
+- Al abrir la app hay una intro de 5 segundos con música (Jingle Bells, dominio público). Los teléfonos no dejan sonar una página sin tocarla: la música arranca al primer toque. En los sobres suena al abrirlos.
 
 <img src="docs/admin-invitaciones.png" width="230"> <img src="docs/sobre-cerrado.png" width="230"> <img src="docs/sobre-abierto.png" width="230">
