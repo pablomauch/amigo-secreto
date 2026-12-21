@@ -1,6 +1,6 @@
 <img src="icons/icon-192.png" width="96" align="right">
 
-# Amigo Secreto 🎁 — v2.5
+# Amigo Secreto 🎁 — v2.6
 
 👉 **App:** https://pablomauch.github.io/amigo-secreto
 
@@ -23,6 +23,6 @@ En **Ajustes**, deslizá hacia abajo desde arriba (o tocá "Buscar actualizació
 ## Bueno saber
 - Los datos se guardan en el teléfono del admin. Para pasarlos a otro teléfono: Ajustes → Descargar respaldo / Cargar respaldo.
 - El resultado viaja dentro del link (codificado). El secreto depende de que el admin no abra los sobres ajenos.
-- Al abrir la app hay una intro de 5 segundos con música (Jingle Bells, dominio público). Los teléfonos no dejan sonar una página sin tocarla: la música arranca al primer toque. En los sobres suena al abrirlos.
+- Al abrir la app hay una intro de 5 segundos con música original (`music/intro.mp3`, compuesta y renderizada con `music/componer-intro.py`): suspenso y un estallido de alegría sincronizado con el título. Los teléfonos no dejan sonar una página sin tocarla: la música arranca al primer toque. En los sobres suena al abrirlos, con el estallido justo cuando aparece el nombre.
 
 <img src="docs/admin-invitaciones.png" width="230"> <img src="docs/sobre-cerrado.png" width="230"> <img src="docs/sobre-abierto.png" width="230">

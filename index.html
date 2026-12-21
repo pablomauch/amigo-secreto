@@ -420,7 +420,7 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const VERSION = '2.5';
+const VERSION = '2.6';
 const $ = id => document.getElementById(id);
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let tTimer;
@@ -481,7 +481,7 @@ async function mostrarSobre(code){
       ${x[1] ? `<a href="${esc(/^https?:\/\//i.test(x[1]) ? x[1] : 'https://' + x[1])}" target="_blank" rel="noopener">Ver producto →</a>` : ''}
     </div>`).join('') : '<div class="regalo"><div class="t">No dejó wishlist… 😄</div><div class="d">¡Momento de ser creativo!</div></div>');
   $('sobre').onclick = () => {
-    $('sobre').classList.add('abierto'); jingle();
+    $('sobre').classList.add('abierto'); tocarMusica(HIT - 0.78);
     setTimeout(() => { $('sobreCerrado').classList.add('oculto'); $('revela').classList.add('on'); window.scrollTo(0,0); confeti(); }, 750);
   };
 }
@@ -911,7 +911,32 @@ function cascabel(ac, out, t, v){
   hp.type = 'highpass'; hp.frequency.value = 6500; g.gain.value = v * .5;
   s.buffer = buf; s.connect(hp); hp.connect(g); g.connect(out); s.start(t);
 }
+/* Pieza original (music/intro.mp3): suspenso 0–2,4 s y estallido de alegría en el segundo 2,4 */
+const HIT = 2.4;
+let MUSICA = null, musicaLista = null;
+function cargarMusica(){
+  if (musicaLista) return musicaLista;
+  musicaLista = (async () => {
+    try {
+      const ac = audio(); if (!ac) return null;
+      const ab = await (await fetch('music/intro.mp3')).arrayBuffer();
+      MUSICA = await new Promise((res, rej) => ac.decodeAudioData(ab, res, rej));
+    } catch(e){ MUSICA = null; }
+    return MUSICA;
+  })();
+  return musicaLista;
+}
+/** Toca la pieza desde "offset" segundos (para quedar sincronizada con la animación). */
+function tocarMusica(offset){
+  const ac = audio(); if (!ac) return;
+  if (!MUSICA) { jingle(); return; }
+  const src = ac.createBufferSource(), g = ac.createGain();
+  src.buffer = MUSICA; g.gain.value = 0.95; src.connect(g); g.connect(ac.destination);
+  src.start(0, Math.max(0, Math.min(offset, MUSICA.duration - 0.3)));
+}
+
 function splash(alTerminar){
+  const inicio = performance.now();
   const sp = $('splash');
   const tit = 'Amigo Secreto'; $('splashTitulo').innerHTML = [...tit].map((c,i)=>`<span style="animation-delay:${2.4 + i*.06}s">${c===' '?'&nbsp;':c}</span>`).join('');
   for (let i=0;i<40;i++){ const s=document.createElement('div'); s.className='estrellita'; s.style.left=Math.random()*100+'%'; s.style.top=Math.random()*55+'%'; s.style.animationDelay=(Math.random()*1.6)+'s'; sp.appendChild(s); }
@@ -919,9 +944,9 @@ function splash(alTerminar){
   const colores = ['#ff5a4f','#ffd84d','#5ec8ff','#ff8ad8','#ffffff'], pos = [[60,190],[95,185],[130,190],[45,170],[150,172],[75,140],[115,138],[60,128],[130,130],[85,95],[108,92],[95,60],[78,82],[112,78]];
   $('luces').innerHTML = pos.map(([x,y],i)=>{ const c=colores[i%colores.length]; return `<circle cx="${x}" cy="${y}" r="4.5" fill="${c}" style="color:${c};animation-delay:${1.1 + i*.07}s,${(i%3)*.3}s" class="luz"/>`; }).join('');
   let musica = false;
-  const tocar = () => { if (musica) return; musica = true; jingle(); $('splashSonido').style.visibility='hidden'; };
+  const tocar = () => { if (musica) return; musica = true; tocarMusica((performance.now() - inicio) / 1000); $('splashSonido').style.visibility='hidden'; };
   // Si el navegador ya permite audio, suena solo; si no, al primer toque.
-  try { const ac = audio(); if (ac && ac.state === 'running') tocar(); } catch(e){}
+  cargarMusica().then(() => { try { if (AC && AC.state === 'running' && !listo) tocar(); } catch(e){} });
   sp.addEventListener('pointerdown', e => { if (e.target.id !== 'saltar') tocar(); });
   let listo = false;
   const fin = () => { if (listo) return; listo = true; sp.classList.add('fuera'); setTimeout(()=>{ sp.remove(); alTerminar && alTerminar(); }, 600); };
