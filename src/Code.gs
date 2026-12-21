@@ -1,10 +1,10 @@
 /**
- * Amigo Secreto 🎁 — v1.0
+ * Amigo Secreto 🎁 — v1.1
  * Backend en Google Apps Script. Se instala en un Gmail dedicado.
  * Pegar este archivo completo en "Código.gs" del proyecto.
  */
 
-const APP_VERSION = '1.0';
+const APP_VERSION = '1.1';
 const FOLDER_NAME = 'Amigo Secreto - no tocar';
 const DATA_FILE = 'amigo-secreto-datos.json';
 
@@ -13,12 +13,22 @@ const DATA_FILE = 'amigo-secreto-datos.json';
 /* ------------------------------------------------------------------ */
 
 function doGet() {
-  const t = HtmlService.createTemplateFromFile('Index');
-  t.version = APP_VERSION;
-  return t.evaluate()
+  return HtmlService.createHtmlOutputFromFile('Index')
     .setTitle('Amigo Secreto 🎁 v' + APP_VERSION)
     .addMetaTag('viewport', 'width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover')
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+}
+
+/** API para la página en GitHub Pages (pablomauch.github.io/amigo-secreto). */
+function doPost(e) {
+  let r;
+  try {
+    const b = JSON.parse(e.postData.contents);
+    r = api(b.pin, b.action, b.payload);
+  } catch (err) {
+    r = { ok: false, error: String(err && err.message ? err.message : err) };
+  }
+  return ContentService.createTextOutput(JSON.stringify(r)).setMimeType(ContentService.MimeType.JSON);
 }
 
 /** Ejecutar una vez desde el editor si Google pide autorizar permisos. */

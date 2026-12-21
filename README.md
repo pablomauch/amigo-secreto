@@ -1,4 +1,6 @@
-# Amigo Secreto 🎁 — v1.0
+# Amigo Secreto 🎁 — v1.1
+
+👉 **App:** https://pablomauch.github.io/amigo-secreto
 
 App web para organizar el amigo secreto familiar desde el teléfono.
 
@@ -7,13 +9,14 @@ App web para organizar el amigo secreto familiar desde el teléfono.
 - **Sortear y enviar**: a cada uno le llega un correo con su amigo secreto y la wishlist. El panel nunca muestra los resultados.
 - Botones de WhatsApp para avisar "revisá tu correo" (sin revelar nada).
 
-Corre en **Google Apps Script** con un Gmail dedicado: los correos salen de esa cuenta y los datos quedan en su Drive.
+La página vive en GitHub Pages (`index.html`) y se conecta a un **motor en Google Apps Script** instalado en un Gmail dedicado: los correos salen de esa cuenta y los datos quedan en su Drive.
 
 ## Archivos
 | Archivo | Va en Apps Script como |
 |---|---|
 | `src/Code.gs` | `Código.gs` |
-| `src/Index.html` | `Index` (archivo HTML) |
+| `src/Index.html` | `Index` (archivo HTML, opcional: la misma app servida por Google) |
+| `index.html` | — (es la app de GitHub Pages) |
 
 ## Instalación
 Ver [docs/GUIA-INSTALACION.md](docs/GUIA-INSTALACION.md).

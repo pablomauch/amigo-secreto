@@ -145,6 +145,18 @@
   </div>
 </div>
 
+<!-- CONECTAR MOTOR -->
+<div id="vConectar" class="login oculto">
+  <div class="card">
+    <div class="regalo">🔌</div>
+    <h1 style="font-size:22px;margin-top:8px">Conectar la app</h1>
+    <p style="color:var(--suave);margin:8px 0 16px;font-size:14px">Pegá la URL del motor (la "URL de la aplicación web" de Google Apps Script, termina en <b>/exec</b>). Se hace una sola vez.</p>
+    <input id="apiInput" type="url" inputmode="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off">
+    <button id="btnConectar" class="btn rojo full" style="margin-top:14px">Conectar</button>
+    <p class="ayuda" style="margin-top:14px">¿No la tenés? Seguí la guía de instalación del repositorio.</p>
+  </div>
+</div>
+
 <!-- APP -->
 <div id="vApp" class="oculto">
   <header class="top">
@@ -228,6 +240,12 @@
         <button id="btnGuardarConfig" class="btn prim full" style="margin-top:16px">Guardar</button>
       </div>
 
+      <div class="card" style="margin-top:12px" id="cardCompartir">
+        <h3 style="font-size:17px">🔗 Pasarle el control a alguien</h3>
+        <p class="ayuda" style="margin-top:6px">Mandale este link y el PIN. Al abrirlo queda conectado y entra como administrador.</p>
+        <button id="btnCopiarLink" class="btn sec full chico" style="margin-top:10px">📋 Copiar link de administrador</button>
+      </div>
+
       <div class="card" style="margin-top:12px">
         <h3 style="font-size:17px">📱 Usarla como app</h3>
         <p class="ayuda" style="margin-top:6px"><b>iPhone:</b> en Safari tocá Compartir → "Agregar a pantalla de inicio".<br><b>Android:</b> en Chrome tocá ⋮ → "Agregar a la pantalla principal".</p>
@@ -239,7 +257,7 @@
         <button id="btnCambiarPin" class="btn sec full chico" style="margin-top:10px">Cambiar PIN</button>
         <button id="btnSalir" class="btn peligro full chico" style="margin-top:8px">Cerrar sesión en este teléfono</button>
       </div>
-      <div class="version">Amigo Secreto · v<?= version ?></div>
+      <div class="version" id="versionTxt"></div>
     </section>
   </main>
 
@@ -353,17 +371,29 @@ const COLORES = ['#a8201a','#1f5f3f','#b8860b','#7a3e9d','#2a6f97','#c2571a','#3
 
 function store(k, v){ try{ if(v===undefined) return localStorage.getItem(k); if(v===null) localStorage.removeItem(k); else localStorage.setItem(k,v);}catch(e){ return null; } }
 
+const VERSION = '1.1';
+const API_FIJA = ''; // URL del motor (Apps Script /exec). Si queda vacía se pide en pantalla.
+(function(){ try{ const q = new URLSearchParams(location.search).get('api'); if (q) { localStorage.setItem('as_api', q); history.replaceState(null,'',location.pathname); } }catch(e){} })();
+const enAppsScript = () => !!(window.google && google.script && google.script.run);
+const apiUrl = () => API_FIJA || store('as_api') || '';
+
+function manejar(r, res, rej){
+  if (r && r.ok) res(r.data);
+  else if (r && r.error === 'PIN_INCORRECTO') { store('as_pin', null); S.pin = null; mostrarLogin(false); rej(new Error('PIN incorrecto')); }
+  else rej(new Error((r && r.error) || 'Error desconocido'));
+}
 function call(action, payload){
   return new Promise((res, rej) => {
-    if (!window.google || !google.script || !google.script.run) { rej(new Error('Abrí esta página desde el link de la app.')); return; }
-    google.script.run
-      .withSuccessHandler(r => {
-        if (r && r.ok) res(r.data);
-        else if (r && r.error === 'PIN_INCORRECTO') { store('as_pin', null); S.pin = null; mostrarLogin(false); rej(new Error('PIN incorrecto')); }
-        else rej(new Error((r && r.error) || 'Error desconocido'));
-      })
-      .withFailureHandler(e => rej(e))
-      .api(S.pin, action, payload);
+    if (enAppsScript()) {
+      google.script.run.withSuccessHandler(r => manejar(r, res, rej)).withFailureHandler(e => rej(e)).api(S.pin, action, payload);
+      return;
+    }
+    const url = apiUrl();
+    if (!url) { rej(new Error('SIN_API')); return; }
+    fetch(url, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: JSON.stringify({ pin:S.pin, action, payload }) })
+      .then(r => r.text())
+      .then(t => { let j; try { j = JSON.parse(t); } catch(e) { throw new Error('El motor no respondió bien. Revisá que la URL termine en /exec y que el acceso sea "Cualquier persona".'); } manejar(j, res, rej); })
+      .catch(e => rej(e.message && e.message.indexOf('Failed to fetch') >= 0 ? new Error('No pude conectar con el motor. Revisá la URL.') : e));
   });
 }
 
@@ -713,7 +743,27 @@ document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => {
 $('fab').onclick = () => abrirPersona(null);
 
 /* ======================= Inicio ======================= */
-(async function init(){
+$('versionTxt').textContent = 'Amigo Secreto · v' + VERSION;
+function linkAdmin(){ return enAppsScript() ? '' : (location.origin + location.pathname + '?api=' + encodeURIComponent(apiUrl())); }
+$('btnCopiarLink').onclick = async () => {
+  const l = linkAdmin();
+  if (!l) return toast('Compartí el mismo link que estás usando');
+  try { await navigator.clipboard.writeText(l); toast('📋 Link copiado'); } catch(e){ prompt('Copiá este link:', l); }
+};
+if (enAppsScript()) $('cardCompartir').classList.add('oculto');
+
+function mostrarConectar(){
+  $('vApp').classList.add('oculto'); $('vLogin').classList.add('oculto'); $('vConectar').classList.remove('oculto');
+}
+$('btnConectar').onclick = async () => {
+  const u = $('apiInput').value.trim();
+  if (!/^https:\/\/script\.google(usercontent)?\.com\/.+/.test(u)) return toast('La URL debe ser de script.google.com y terminar en /exec', 3500);
+  store('as_api', u);
+  $('vConectar').classList.add('oculto');
+  init();
+};
+
+async function init(){
   cargando(true, 'Abriendo…');
   try {
     const e = await call('estado');
@@ -724,9 +774,12 @@ $('fab').onclick = () => abrirPersona(null);
     mostrarLogin(false);
   } catch(err){
     cargando(false);
+    if (err.message === 'SIN_API') return mostrarConectar();
+    if (!enAppsScript()) { mostrarConectar(); toast('⚠️ ' + err.message, 5000); return; }
     document.body.innerHTML = '<div style="padding:40px;text-align:center;font-family:sans-serif">⚠️ ' + esc(err.message || err) + '</div>';
   }
-})();
+}
+init();
 </script>
 </body>
 </html>

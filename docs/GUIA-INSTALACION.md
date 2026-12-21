@@ -1,4 +1,4 @@
-# Amigo Secreto 🎁 — Guía de instalación (v1.0)
+# Amigo Secreto 🎁 — Guía de instalación (v1.1)
 
 Toma unos 10 minutos y se hace **una sola vez, desde un computador**. Después todo se usa desde el teléfono.
 
@@ -22,12 +22,14 @@ Creá una cuenta nueva, por ejemplo `amigosecreto.familia@gmail.com`. Desde ahí
 2. **Ejecutar como:** Yo. **Quién tiene acceso:** Cualquier persona.
 3. **Implementar** → copiá la **URL de la aplicación web** (termina en `/exec`).
 
-## 6. Primera vez en el teléfono
-1. Abrí la URL. Te pide **crear un PIN** de administrador.
-2. Agregala a la pantalla de inicio: iPhone → Safari → Compartir → "Agregar a pantalla de inicio". Android → Chrome → ⋮ → "Agregar a la pantalla principal".
+## 6. Conectar la app de GitHub
+1. En el teléfono, abrí **https://pablomauch.github.io/amigo-secreto**
+2. La primera vez te pide la **URL del motor**: pegá la URL `/exec` del paso 5 → **Conectar**.
+3. Te pide **crear un PIN** de administrador.
+4. Agregala a la pantalla de inicio: iPhone → Safari → Compartir → "Agregar a pantalla de inicio". Android → Chrome → ⋮ → "Agregar a la pantalla principal".
 
 ## Pasarle el control a otra persona
-Mandale la URL y el PIN. Puede entrar desde su teléfono al mismo tiempo que vos. Si después cambia el PIN (Ajustes), vos quedás afuera automáticamente.
+En **Ajustes → Copiar link de administrador** sale un link que ya trae el motor conectado. Mandaselo junto con el PIN. Puede entrar desde su teléfono al mismo tiempo que vos. Si después cambia el PIN (Ajustes), vos quedás afuera automáticamente.
 
 ## Probar sin arruinar nada
 - Usá **Enviar prueba** (pestaña Sorteo): manda un correo con nombres inventados.
