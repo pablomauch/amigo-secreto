@@ -1,11 +1,11 @@
-# Amigo Secreto 🎁 — v2.0
+# Amigo Secreto 🎁 — v2.1
 
 👉 **App:** https://pablomauch.github.io/amigo-secreto
 
 App para organizar el amigo secreto familiar desde el teléfono. No hay que instalar nada: es una sola página.
 
 ## Cómo funciona
-1. **Quien abre la app en su teléfono es el administrador.** Carga a los participantes y sus wishlists (regalo, link, detalles, precio, ⭐ lo que más quiere).
+1. **Quien abre la app en su teléfono es el administrador.** Carga a los participantes y sus wishlists (regalo, link, detalles, precio, ⭐ lo que más quiere), uno por uno o **pegando de una la lista que le mandaron por WhatsApp**.
 2. **Reglas opcionales:** "no se sortea con…" (parejas), asignaciones fijas, y participantes cuyo sobre le llega a otra persona (ej. la Omi → el Alex, que compra por ella).
 3. **Sortear:** la app arma un **sobre cerrado** para cada uno. El admin no ve quién le tocó a quién.
 4. **Mandar invitación:** copia un mensaje con el link del sobre. El admin lo pega en el WhatsApp de esa persona y lo marca como **enviado**.
