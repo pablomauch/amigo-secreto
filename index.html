@@ -303,7 +303,7 @@
           <div><label class="campo">Fecha</label><input id="cFecha" type="date"></div>
         </div>
         <label class="campo">Mensaje para todos (opcional)</label>
-        <textarea id="cMensaje" placeholder="Nos juntamos en lo de la Omi a las 21 h 🎄"></textarea>
+        <textarea id="cMensaje" placeholder="Nos juntamos en casa de la abuela a las 21 h 🎄"></textarea>
         <div class="ayuda">Aparece dentro del sobre de cada uno.</div>
         <button id="btnGuardarConfig" class="btn prim full" style="margin-top:16px">Guardar</button>
       </div>
@@ -347,7 +347,7 @@
   </header>
   <div class="cuerpo">
     <label class="campo">Nombre</label>
-    <input id="pNombre" placeholder="Ej: Nicole" autocomplete="off">
+    <input id="pNombre" placeholder="Ej: Juan Pérez" autocomplete="off">
 
     <label class="campo">WhatsApp (opcional)</label>
     <input id="pTel" type="tel" inputmode="tel" placeholder="+56 9 1234 5678" autocomplete="off">
@@ -355,7 +355,7 @@
 
     <label class="campo">¿A quién le llega su sobre?</label>
     <select id="pGestor"></select>
-    <div class="ayuda">Para quienes no usan el teléfono (ej. la Omi): su sobre le llega a otra persona, que compra por ellos.</div>
+    <div class="ayuda">Para quienes no usan el teléfono (ej. la abuela): su sobre le llega a otra persona, que compra por ellos.</div>
 
     <div class="seccion" id="secReglas">
       <h3>🚫 No se sortea con…</h3>
@@ -428,7 +428,7 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const VERSION = '2.9';
+const VERSION = '2.10';
 const $ = id => document.getElementById(id);
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let tTimer;
@@ -517,7 +517,7 @@ function confirmar(titulo, texto, si){
 function puede(g, r){
   if (g.id === r.id) return false;
   if ((g.excluidos||[]).includes(r.id) || (r.excluidos||[]).includes(g.id)) return false;
-  if (g.gestionadoPor && g.gestionadoPor === r.id) return false; // quien recibe el sobre de la Omi no puede ser a quien la Omi le regala
+  if (g.gestionadoPor && g.gestionadoPor === r.id) return false; // quien recibe el sobre de otra persona no puede ser a quien esa persona le regala
   return true;
 }
 function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
