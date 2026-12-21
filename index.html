@@ -428,7 +428,7 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const VERSION = '2.7';
+const VERSION = '2.8';
 const $ = id => document.getElementById(id);
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let tTimer;
@@ -921,26 +921,19 @@ function cascabel(ac, out, t, v){
 }
 /* Pieza original (music/intro.mp3): suspenso 0–2,4 s y estallido de alegría en el segundo 2,4 */
 const HIT = 2.4;
-let MUSICA = null, musicaLista = null;
-function cargarMusica(){
-  if (musicaLista) return musicaLista;
-  musicaLista = (async () => {
-    try {
-      const ac = audio(); if (!ac) return null;
-      const ab = await (await fetch('music/intro.mp3')).arrayBuffer();
-      MUSICA = await new Promise((res, rej) => ac.decodeAudioData(ab, res, rej));
-    } catch(e){ MUSICA = null; }
-    return MUSICA;
-  })();
-  return musicaLista;
-}
-/** Toca la pieza desde "offset" segundos (para quedar sincronizada con la animación). */
+/* Se reproduce con un elemento <audio> (más confiable en iPhone y suena aunque esté en modo silencio). */
+const MUS = new Audio('music/intro.mp3');
+MUS.preload = 'auto';
+MUS.setAttribute('playsinline', '');
+function cargarMusica(){ try { MUS.load(); } catch(e){} return Promise.resolve(); }
+/** Toca la pieza desde "offset" segundos. Debe llamarse dentro de un toque (click). */
 function tocarMusica(offset){
-  const ac = audio(); if (!ac) return;
-  if (!MUSICA) { jingle(); return; }
-  const src = ac.createBufferSource(), g = ac.createGain();
-  src.buffer = MUSICA; g.gain.value = 0.95; src.connect(g); g.connect(ac.destination);
-  src.start(0, Math.max(0, Math.min(offset, MUSICA.duration - 0.3)));
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e){}
+  const poner = () => { try { MUS.currentTime = offset; } catch(e){} };
+  if (MUS.readyState >= 1) poner(); else MUS.addEventListener('loadedmetadata', poner, { once:true });
+  MUS.volume = 1;
+  const p = MUS.play();
+  if (p && p.catch) p.catch(() => { try { jingle(); } catch(e){} });
 }
 
 function splash(alTerminar){
@@ -955,13 +948,12 @@ function splash(alTerminar){
   let empezo = false;
   const empezar = () => {
     if (empezo) return; empezo = true;
-    audio();                       // desbloquea el audio con este toque
+    tocarMusica(0);                // se llama directo en el toque: así iPhone deja sonar
     sp.classList.add('play');
-    cargarMusica().then(() => tocarMusica(0));
     setTimeout(fin, 5000);
   };
   $('empezar').onclick = empezar;
-  sp.addEventListener('pointerdown', e => { if (e.target.id !== 'saltar' && !e.target.closest('#saltar')) empezar(); });
+  sp.addEventListener('click', e => { if (!e.target.closest('#saltar')) empezar(); });
   let listo = false;
   const fin = () => { if (listo) return; listo = true; sp.classList.add('fuera'); setTimeout(()=>{ sp.remove(); alTerminar && alTerminar(); }, 600); };
   $('saltar').onclick = fin;
