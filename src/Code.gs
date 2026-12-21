@@ -1,10 +1,10 @@
 /**
- * Amigo Secreto 🎁 — v1.1
- * Backend en Google Apps Script. Se instala en un Gmail dedicado.
+ * Amigo Secreto 🎁 — v1.2
+ * Backend en Google Apps Script. Se instala en la cuenta Gmail de quien organiza.
  * Pegar este archivo completo en "Código.gs" del proyecto.
  */
 
-const APP_VERSION = '1.1';
+const APP_VERSION = '1.2';
 const FOLDER_NAME = 'Amigo Secreto - no tocar';
 const DATA_FILE = 'amigo-secreto-datos.json';
 
@@ -37,7 +37,9 @@ function autorizar() {
   MailApp.getRemainingDailyQuota();
   GmailApp.getInboxUnreadCount();
   UrlFetchApp.fetch('https://www.google.com', { muteHttpExceptions: true });
-  Logger.log('Listo. Permisos autorizados. Correos disponibles hoy: ' + MailApp.getRemainingDailyQuota());
+  if (typeof Gmail !== 'undefined') Gmail.Users.getProfile('me');
+  Logger.log('Listo. Permisos autorizados. Correos disponibles hoy: ' + MailApp.getRemainingDailyQuota() +
+    (typeof Gmail !== 'undefined' ? '. Borrado definitivo de Enviados: ACTIVADO.' : '. Ojo: falta agregar el servicio Gmail API (paso 3).'));
 }
 
 /* ------------------------------------------------------------------ */
@@ -617,11 +619,24 @@ function correoPrueba_() {
   return ok_({ para: para });
 }
 
-/** Manda a la papelera las copias en "Enviados" para que nadie vea los resultados si entra a la cuenta. */
+/**
+ * Borra de "Enviados" las copias de los correos de la app, para que quien instaló el motor
+ * no vea los resultados. Solo toca correos de esta app (asunto con "amigo secreto") y nunca
+ * los que se mandó a sí mismo (si participa, su propio resultado le queda en la bandeja).
+ * Si está activado el servicio avanzado "Gmail API", los borra para siempre; si no, a la papelera.
+ */
 function limpiarEnviados_() {
   try {
-    Utilities.sleep(1500);
-    const hilos = GmailApp.search('in:sent newer_than:2d', 0, 100);
-    if (hilos.length) GmailApp.moveThreadsToTrash(hilos);
+    Utilities.sleep(2000);
+    const yo = Session.getEffectiveUser().getEmail();
+    const q = 'in:sent subject:"amigo secreto" newer_than:1d' + (yo ? ' -to:' + yo : '');
+    const hilos = GmailApp.search(q, 0, 100);
+    hilos.forEach(function (h) {
+      let borrado = false;
+      try {
+        if (typeof Gmail !== 'undefined') { Gmail.Users.Threads.remove('me', h.getId()); borrado = true; }
+      } catch (e) {}
+      if (!borrado) { try { h.moveToTrash(); } catch (e) {} }
+    });
   } catch (e) {}
 }
