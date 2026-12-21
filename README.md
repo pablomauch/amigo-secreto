@@ -1,24 +1,19 @@
-# Amigo Secreto 🎁 — v1.2
+# Amigo Secreto 🎁 — v2.0
 
 👉 **App:** https://pablomauch.github.io/amigo-secreto
 
-App web para organizar el amigo secreto familiar desde el teléfono.
+App para organizar el amigo secreto familiar desde el teléfono. No hay que instalar nada: es una sola página.
 
-- El administrador carga participantes y sus wishlists (link, foto, precio, "lo que más quiere").
-- Reglas: "no se sortea con…" (parejas), asignaciones fijas y participantes gestionados por otra persona (su resultado le llega a quien compra por ellos).
-- **Sortear y enviar**: a cada uno le llega un correo con su amigo secreto y la wishlist. El panel nunca muestra los resultados.
-- Botones de WhatsApp para avisar "revisá tu correo" (sin revelar nada).
+## Cómo funciona
+1. **Quien abre la app en su teléfono es el administrador.** Carga a los participantes y sus wishlists (regalo, link, detalles, precio, ⭐ lo que más quiere).
+2. **Reglas opcionales:** "no se sortea con…" (parejas), asignaciones fijas, y participantes cuyo sobre le llega a otra persona (ej. la Omi → el Alex, que compra por ella).
+3. **Sortear:** la app arma un **sobre cerrado** para cada uno. El admin no ve quién le tocó a quién.
+4. **Mandar invitación:** copia un mensaje con el link del sobre. El admin lo pega en el WhatsApp de esa persona y lo marca como **enviado**.
+5. Cada uno abre su link, toca el sobre y ve a quién le regala y su wishlist. 🎉
 
-La página vive en GitHub Pages (`index.html`) y se conecta a un **motor en Google Apps Script** instalado en la cuenta de Google de quien organiza: los correos salen de su Gmail (y se borran de sus Enviados) y los datos quedan en su Drive.
+## Bueno saber
+- Los datos se guardan en el teléfono del admin. Para pasarlos a otro teléfono: Ajustes → Descargar respaldo / Cargar respaldo.
+- El resultado viaja dentro del link (codificado). El secreto depende de que el admin no abra los sobres ajenos.
+- Si se cambia una wishlist después de mandar las invitaciones, hay que volver a mandar las invitaciones (el link guarda la wishlist del momento).
 
-## Archivos
-| Archivo | Va en Apps Script como |
-|---|---|
-| `src/Code.gs` | `Código.gs` |
-| `src/Index.html` | `Index` (archivo HTML, opcional: la misma app servida por Google) |
-| `index.html` | — (es la app de GitHub Pages) |
-
-## Instalación
-Ver [docs/GUIA-INSTALACION.md](docs/GUIA-INSTALACION.md).
-
-<img src="docs/captura-participantes.png" width="280"> <img src="docs/captura-participante.png" width="280">
+<img src="docs/admin-invitaciones.png" width="230"> <img src="docs/sobre-cerrado.png" width="230"> <img src="docs/sobre-abierto.png" width="230">
