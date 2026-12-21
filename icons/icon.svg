@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#d63b30"/><stop offset=".6" stop-color="#a8201a"/><stop offset="1" stop-color="#6e110c"/>
+    </radialGradient>
+    <linearGradient id="caja" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f8a5a"/><stop offset="1" stop-color="#1a5636"/>
+    </linearGradient>
+    <linearGradient id="tapa" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3aa56c"/><stop offset="1" stop-color="#25774b"/>
+    </linearGradient>
+    <linearGradient id="oro" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe58a"/><stop offset=".5" stop-color="#f2c14e"/><stop offset="1" stop-color="#c8901f"/>
+    </linearGradient>
+    <filter id="sombra" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#3a0604" flood-opacity=".45"/></filter>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <g fill="#fff" opacity=".55">
+    <circle cx="70" cy="80" r="6"/><circle cx="440" cy="64" r="5"/><circle cx="400" cy="150" r="4"/><circle cx="110" cy="170" r="4"/>
+    <circle cx="460" cy="250" r="5"/><circle cx="48" cy="300" r="5"/><circle cx="250" cy="46" r="4"/><circle cx="170" cy="96" r="3"/>
+  </g>
+  <g filter="url(#sombra)">
+    <!-- caja -->
+    <rect x="120" y="236" width="272" height="196" rx="18" fill="url(#caja)"/>
+    <rect x="234" y="236" width="44" height="196" fill="url(#oro)"/>
+    <!-- tapa -->
+    <rect x="100" y="190" width="312" height="66" rx="16" fill="url(#tapa)"/>
+    <rect x="230" y="190" width="52" height="66" fill="url(#oro)"/>
+    <!-- moño -->
+    <path d="M256 192 C 200 110, 120 130, 150 178 C 168 204, 226 200, 256 192 Z" fill="url(#oro)"/>
+    <path d="M256 192 C 312 110, 392 130, 362 178 C 344 204, 286 200, 256 192 Z" fill="url(#oro)"/>
+    <path d="M256 192 C 222 150, 176 150, 170 172" fill="none" stroke="#b98219" stroke-width="5" stroke-linecap="round"/>
+    <path d="M256 192 C 290 150, 336 150, 342 172" fill="none" stroke="#b98219" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="256" cy="192" r="22" fill="#e7ad35"/>
+    <!-- etiqueta secreta -->
+    <path d="M360 300 L 392 270" stroke="#f6e7c8" stroke-width="4"/>
+    <g transform="rotate(-14 395 330)">
+      <path d="M352 296 h80 a10 10 0 0 1 10 10 v64 a10 10 0 0 1 -10 10 h-80 l-22 -42 z" fill="#fbf3e3"/>
+      <circle cx="350" cy="338" r="6" fill="#a8201a"/>
+      <text x="396" y="362" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="62" fill="#a8201a">?</text>
+    </g>
+  </g>
+  <!-- brillo -->
+  <path d="M410 108 l7 18 18 7 -18 7 -7 18 -7 -18 -18 -7 18 -7z" fill="#ffe58a"/>
+  <path d="M96 232 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z" fill="#ffe58a" opacity=".9"/>
+</svg>

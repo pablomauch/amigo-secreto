@@ -1,4 +1,6 @@
-# Amigo Secreto 🎁 — v2.4
+<img src="icons/icon-192.png" width="96" align="right">
+
+# Amigo Secreto 🎁 — v2.5
 
 👉 **App:** https://pablomauch.github.io/amigo-secreto
 
