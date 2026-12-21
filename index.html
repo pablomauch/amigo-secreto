@@ -144,6 +144,14 @@
   @keyframes carga{to{width:100%}}
   #splash .sonido{position:absolute;bottom:calc(58px + env(safe-area-inset-bottom));font-size:13px;opacity:.8;animation:titila 1.4s ease-in-out infinite}
   #splash .saltar{position:absolute;top:calc(14px + env(safe-area-inset-top));left:16px;font-size:13px;color:#fff;opacity:.6;padding:6px 10px}
+  #splash:not(.play) .arbol *, #splash:not(.play) .regalos span, #splash:not(.play) h1 span, #splash:not(.play) .sub, #splash:not(.play) .barraS i, #splash:not(.play) .trineo{animation-play-state:paused!important}
+  #splash:not(.play) .barraS, #splash:not(.play) .saltar{opacity:0}
+  #splash .empezar{position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:14px;color:#fff;font:700 19px Inter,sans-serif;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+  #splash .empezar .bola{width:118px;height:118px;border-radius:50%;display:grid;place-items:center;font-size:58px;background:radial-gradient(circle at 35% 30%,#e0473c,#8e1813);box-shadow:0 0 0 0 rgba(255,216,77,.6),0 12px 30px rgba(0,0,0,.4);animation:latido 1.4s ease-in-out infinite}
+  @keyframes latido{0%{box-shadow:0 0 0 0 rgba(255,216,77,.55),0 12px 30px rgba(0,0,0,.4);transform:scale(1)}50%{transform:scale(1.06)}100%{box-shadow:0 0 0 26px rgba(255,216,77,0),0 12px 30px rgba(0,0,0,.4);transform:scale(1)}}
+  #splash .empezar small{font:500 13px Inter,sans-serif;opacity:.75}
+  #splash.play .empezar{opacity:0;transform:translate(-50%,-50%) scale(1.4);transition:all .4s;pointer-events:none}
+  #splash:not(.play) .arbol, #splash:not(.play) .regalos, #splash:not(.play) h1, #splash:not(.play) .sub{visibility:hidden}
   #splash .suelo{position:absolute;bottom:0;left:-10%;right:-10%;height:22%;background:radial-gradient(ellipse at 50% 0%,#f4f7ff,#d8e2f5 60%,#b9c8e6);border-radius:50% 50% 0 0/30% 30% 0 0}
 
   /* ---------- Sobre (lo que ve cada participante) ---------- */
@@ -207,7 +215,7 @@
   <div class="regalos"><span style="animation-delay:2.1s">🎁</span><span style="animation-delay:2.3s">🧸</span><span style="animation-delay:2.5s">🎁</span></div>
   <h1 id="splashTitulo"></h1>
   <div class="sub">🤫 Cada uno tiene su sobre secreto</div>
-  <div class="sonido" id="splashSonido">🔊 Tocá la pantalla para la música</div>
+  <button class="empezar" id="empezar"><span class="bola">🎄</span>Tocá para empezar<small>🔊 subí el volumen</small></button>
   <div class="barraS"><i></i></div>
 </div>
 
@@ -420,7 +428,7 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const VERSION = '2.6';
+const VERSION = '2.7';
 const $ = id => document.getElementById(id);
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let tTimer;
@@ -943,15 +951,20 @@ function splash(alTerminar){
   for (let i=0;i<30;i++){ const s=document.createElement('div'); s.className='copo'; s.textContent=Math.random()<.5?'❄':'•'; s.style.left=Math.random()*100+'%'; s.style.fontSize=(8+Math.random()*12)+'px'; s.style.animationDuration=(4+Math.random()*5)+'s'; s.style.animationDelay=(-Math.random()*6)+'s'; sp.appendChild(s); }
   const colores = ['#ff5a4f','#ffd84d','#5ec8ff','#ff8ad8','#ffffff'], pos = [[60,190],[95,185],[130,190],[45,170],[150,172],[75,140],[115,138],[60,128],[130,130],[85,95],[108,92],[95,60],[78,82],[112,78]];
   $('luces').innerHTML = pos.map(([x,y],i)=>{ const c=colores[i%colores.length]; return `<circle cx="${x}" cy="${y}" r="4.5" fill="${c}" style="color:${c};animation-delay:${1.1 + i*.07}s,${(i%3)*.3}s" class="luz"/>`; }).join('');
-  let musica = false;
-  const tocar = () => { if (musica) return; musica = true; tocarMusica((performance.now() - inicio) / 1000); $('splashSonido').style.visibility='hidden'; };
-  // Si el navegador ya permite audio, suena solo; si no, al primer toque.
-  cargarMusica().then(() => { try { if (AC && AC.state === 'running' && !listo) tocar(); } catch(e){} });
-  sp.addEventListener('pointerdown', e => { if (e.target.id !== 'saltar') tocar(); });
+  cargarMusica();
+  let empezo = false;
+  const empezar = () => {
+    if (empezo) return; empezo = true;
+    audio();                       // desbloquea el audio con este toque
+    sp.classList.add('play');
+    cargarMusica().then(() => tocarMusica(0));
+    setTimeout(fin, 5000);
+  };
+  $('empezar').onclick = empezar;
+  sp.addEventListener('pointerdown', e => { if (e.target.id !== 'saltar' && !e.target.closest('#saltar')) empezar(); });
   let listo = false;
   const fin = () => { if (listo) return; listo = true; sp.classList.add('fuera'); setTimeout(()=>{ sp.remove(); alTerminar && alTerminar(); }, 600); };
   $('saltar').onclick = fin;
-  setTimeout(fin, 5000);
 }
 
 /* ================= Inicio ================= */
