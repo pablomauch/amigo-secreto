@@ -428,7 +428,7 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const VERSION = '2.8';
+const VERSION = '2.9';
 const $ = id => document.getElementById(id);
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let tTimer;
@@ -489,7 +489,7 @@ async function mostrarSobre(code){
       ${x[1] ? `<a href="${esc(/^https?:\/\//i.test(x[1]) ? x[1] : 'https://' + x[1])}" target="_blank" rel="noopener">Ver producto →</a>` : ''}
     </div>`).join('') : '<div class="regalo"><div class="t">No dejó wishlist… 😄</div><div class="d">¡Momento de ser creativo!</div></div>');
   $('sobre').onclick = () => {
-    $('sobre').classList.add('abierto'); tocarMusica(HIT - 0.78);
+    $('sobre').classList.add('abierto'); tocarMusicaSobre();
     setTimeout(() => { $('sobreCerrado').classList.add('oculto'); $('revela').classList.add('on'); window.scrollTo(0,0); confeti(); }, 750);
   };
 }
@@ -925,7 +925,17 @@ const HIT = 2.4;
 const MUS = new Audio('music/intro.mp3');
 MUS.preload = 'auto';
 MUS.setAttribute('playsinline', '');
-function cargarMusica(){ try { MUS.load(); } catch(e){} return Promise.resolve(); }
+const MUS_SOBRE = new Audio('music/sobre.mp3');   // pieza distinta para cuando se abre el sobre
+MUS_SOBRE.preload = 'auto';
+MUS_SOBRE.setAttribute('playsinline', '');
+function cargarMusica(){ try { MUS.load(); if (location.hash.startsWith('#s=')) MUS_SOBRE.load(); } catch(e){} return Promise.resolve(); }
+function tocarMusicaSobre(){
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e){}
+  try { MUS.pause(); } catch(e){}
+  try { MUS_SOBRE.currentTime = 0; } catch(e){}
+  const p = MUS_SOBRE.play();
+  if (p && p.catch) p.catch(() => { try { jingle(); } catch(e){} });
+}
 /** Toca la pieza desde "offset" segundos. Debe llamarse dentro de un toque (click). */
 function tocarMusica(offset){
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e){}
